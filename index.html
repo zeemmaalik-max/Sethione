@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sethi One Logistics and Trading</title>
+<meta name="description" content="Sethi One Logistics and Trading (Pvt) Ltd, Karachi. B2B logistics and supply chain company offering transport with trailers, trucks and Mazda vehicles, plus supply of industrial raw materials and bulk fuel such as coal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: clean corporate layout. White and light grey surfaces, navy text and structure,
+   gold used only for small accents and buttons. Display: Archivo. Body: IBM Plex Sans. */
+:root{
+  --navy:#0b2a52;
+  --navy-deep:#081f3d;
+  --gold:#c9a24a;
+  --gold-dark:#8f6b1f;
+  --white:#ffffff;
+  --grey:#f3f5f8;
+  --line:#dfe4ec;
+  --ink:#0b2a52;
+  --ink-2:#3a4b63;
+  --muted:#66768d;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+color-scheme:light;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 .5em;text-wrap:balance;letter-spacing:-.01em;color:var(--navy)}
+p{margin:0 0 1em;max-width:65ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.section{padding:80px 0}
+.section.alt{background:var(--grey);border-block:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:10px}
+.lead{font-size:18px;color:var(--ink-2);max-width:62ch}
+.btn{display:inline-block;padding:13px 22px;border-radius:4px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--navy);cursor:pointer;font-family:var(--body)}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-deep)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn-ghost{background:transparent;color:var(--navy)}
+.btn-ghost:hover{background:var(--grey)}
+
+/* Header */
+header.top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;flex-wrap:wrap}
+.top img{height:58px;width:auto;display:block}
+nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2)}
+nav a:hover{color:var(--navy)}
+nav .nav-cta{background:var(--navy);color:#fff;padding:9px 16px;border-radius:4px}
+nav .nav-cta:hover{background:var(--navy-deep);color:#fff}
+
+/* Hero */
+.hero{padding:72px 0 80px;background:var(--white)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.hero img.logo{height:150px;width:auto;display:block;margin-bottom:28px}
+.hero h1{font-size:clamp(38px,5.5vw,60px);font-weight:700;max-width:16ch}
+.hero .intro{font-size:18px;color:var(--ink-2);max-width:56ch;margin-top:18px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-panel{background:var(--navy);color:#e6ecf5;border-radius:6px;padding:36px}
+.hero-panel h2{color:#fff;font-size:22px;font-weight:600;margin-bottom:18px}
+.hero-panel ul{list-style:none;margin:0;padding:0}
+.hero-panel li{padding:16px 0;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;gap:12px}
+.hero-panel li:first-child{border-top:0}
+.hero-panel li b{font-family:var(--display);font-weight:600;color:#fff;font-size:17px}
+.hero-panel li span{color:var(--gold);font-size:14px}
+
+/* Trust band */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-block:1px solid var(--line)}
+.trust div{padding:26px 24px;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:0}
+.trust b{display:block;font-family:var(--display);font-size:26px;color:var(--navy)}
+.trust small{color:var(--muted);font-size:14px}
+.tbd{color:var(--muted);font-style:italic}
+
+/* Cards */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:40px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px}
+.card h3{font-size:22px;font-weight:600;margin-bottom:8px}
+.card ul{margin:14px 0 0;padding-left:18px;color:var(--ink-2)}
+.card li{margin-bottom:6px}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark)}
+
+/* Fleet */
+.table-wrap{overflow-x:auto;margin-top:36px;border:1px solid var(--line);border-radius:6px;background:var(--white)}
+table{width:100%;border-collapse:collapse;min-width:580px}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{font-size:13px;font-weight:600;color:var(--muted);background:var(--grey)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--display);font-weight:600;color:var(--navy)}
+td.num{color:var(--muted);white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* Split */
+.split{display:grid;grid-template-columns:1fr;gap:40px;align-items:start}
+@media (min-width:880px){.split{grid-template-columns:1fr 1fr}}
+.checklist{list-style:none;margin:20px 0 0;padding:0;background:var(--white);border:1px solid var(--line);border-radius:6px}
+.checklist li{padding:16px 22px;border-top:1px solid var(--line);color:var(--ink-2)}
+.checklist li:first-child{border-top:0}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:40px}
+.step{border-top:3px solid var(--navy);padding-top:18px}
+.step .n{font-family:var(--display);font-size:14px;font-weight:600;color:var(--gold-dark)}
+.step b{display:block;font-family:var(--display);font-size:19px;color:var(--navy);margin:4px 0 6px}
+.step p{color:var(--ink-2);font-size:15px;margin:0}
+
+/* Quote */
+.quote-card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:34px}
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--white);border:1px solid #cfd6e1;border-radius:4px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,42,82,.12)}
+textarea{min-height:110px;resize:vertical}
+.send-opts{display:none;padding:20px;border:1px solid var(--gold);border-radius:6px;background:#fbf7ec}
+.send-opts p{margin-bottom:14px}
+.send-opts .btns{display:flex;gap:10px;flex-wrap:wrap}
+.send-opts small{display:block;margin-top:14px;color:var(--muted);font-size:14px}
+
+/* Contact */
+.contact-list{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:6px;background:var(--white)}
+.contact-list li{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:4px}
+.contact-list li:first-child{border-top:0}
+.contact-list small{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.contact-list a,.contact-list span{font-family:var(--display);font-size:18px;font-weight:600;color:var(--navy);text-decoration:none}
+.contact-list a:hover{color:var(--gold-dark)}
+.wa-btn{display:inline-flex;align-items:center;gap:10px;margin-top:18px}
+
+footer{background:var(--navy-deep);color:#c3cedf;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Hover effects */
+.hero img.logo{transition:transform .4s ease}
+.hero img.logo:hover{transform:scale(1.03)}
+.btn{transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(11,42,82,.5)}
+.btn-gold:hover{background:#d8b261;border-color:#d8b261}
+nav a::after{bottom:-4px;height:2px;background:var(--gold)}
+nav a:hover::after{width:100%}
+.hero-panel li{transition:padding-left .25s ease}
+.hero-panel li:hover{padding-left:8px}
+.hero-panel li:hover b{color:var(--gold)}
+.trust div{transition:background-color .25s ease}
+.trust div:hover{background:var(--grey)}
+.card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px -22px rgba(11,42,82,.35)}
+.step{transition:transform .25s ease}
+.step:hover{transform:translateY(-4px)}
+.step:hover b{color:var(--gold-dark)}
+tbody tr{transition:background-color .2s ease}
+tbody tr:hover td{background:rgba(201,162,74,.12)}
+.checklist li{transition:padding-left .25s ease}
+.checklist li:hover{padding-left:28px}
+.contact-list li{transition:padding-left .25s ease}
+.contact-list li:hover{padding-left:28px}
+/* Scroll reveal: only hides content when JavaScript runs, so content always shows without it */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+/* Entrance animations: hero content rises in on load. 'backwards' fill keeps hover effects working afterwards */
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero img.logo,.hero h1,.hero .intro,.hero .actions{animation:rise .8s ease backwards}
+.hero h1{animation-delay:.12s}
+.hero .intro{animation-delay:.24s}
+.hero .actions{animation-delay:.36s}
+.hero-panel{animation:rise .9s ease .3s backwards}
+/* Route line inside the hero panel */
+.route{height:2px;background:rgba(255,255,255,.16);position:relative;overflow:hidden;border-radius:2px;margin:0 0 18px}
+.route::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:route 2.4s linear infinite}
+@keyframes route{to{left:100%}}
+/* Route map inside the hero panel */
+.routemap{width:100%;height:auto;display:block;margin:0 0 18px}
+/* Dark fleet section */
+.section.dark{background:var(--navy-deep);color:#e6ecf5;border-block:0}
+.section.dark h2{color:#fff}
+.section.dark .eyebrow{color:var(--gold)}
+.section.dark .lead{color:#b9c6d8}
+.section.dark .table-wrap{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+.section.dark th{background:rgba(255,255,255,.06);color:#aab9cf;border-color:rgba(255,255,255,.1)}
+.section.dark td{color:#e6ecf5;border-color:rgba(255,255,255,.1)}
+.section.dark td:first-child{color:#fff}
+.section.dark td.num{color:#aab9cf}
+.section.dark tbody tr:hover td{background:rgba(201,162,74,.14)}
+.section.dark .note{color:#8fa0b8}
+/* Button shine on hover */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none}
+.btn:hover::after{animation:shine .7s ease}
+@keyframes shine{to{left:130%}}
+.card{transform-style:preserve-3d}
+/* Bigger hero */
+.hero{padding:120px 0 130px;background:radial-gradient(70% 60% at 92% 0%,rgba(201,162,74,.22),transparent 62%),radial-gradient(55% 50% at 0% 100%,rgba(11,42,82,.10),transparent 60%),var(--white)}
+.hero h1{font-size:clamp(50px,8.4vw,112px);line-height:.98;max-width:11ch;letter-spacing:-.03em}
+.hero .intro{font-size:20px;max-width:52ch}
+.hero img.logo{height:170px}
+.hero-panel{padding:48px 40px;box-shadow:0 40px 80px -40px rgba(11,42,82,.55)}
+.hero-panel h2{font-size:26px}
+.hero-panel li b{font-size:19px}
+/* Process section on navy, with light text */
+.section.dark .step{border-top-color:var(--gold)}
+.section.dark .step b{color:#fff}
+.section.dark .step p{color:#b9c6d8}
+.section.dark .step .n{color:var(--gold)}
+.section.dark .steps{gap:28px}
+/* Dark theme: light logo and light text, gold buttons */
+:root{--white:#0c1d36;--grey:#10243f;--ink:#e8eef7;--ink-2:#b9c6d8;--muted:#8fa0b8;--navy:#e8eef7;--line:rgba(255,255,255,.12);--navy-deep:#061426;--gold-dark:#e9cf86}
+.btn-primary{background:var(--gold);border-color:var(--gold);color:var(--navy-deep)}
+.btn-primary:hover{background:#d8b261;border-color:#d8b261}
+nav .nav-cta{background:var(--gold);color:var(--navy-deep)}
+nav .nav-cta:hover{background:#d8b261;color:var(--navy-deep)}
+.hero-panel{background:#12305a}
+.send-opts{background:rgba(201,162,74,.12)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="Sethi One Logistics home"><img src="logo-light.png" alt="Sethi One Logistics and Trading logo"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#supply">Materials &amp; Fuel</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#quote" class="nav-cta">Get a quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <img class="logo" src="logo-light.png" alt="Sethi One Logistics and Trading (Pvt Ltd)">
+      <h1>Transport and supply, delivered on time.</h1>
+      <p class="intro">We supply industrial raw materials and bulk fuel, including coal, and move goods for factories and industries. From a single Mazda to a full trailer, we match the right vehicle to your load and your schedule.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#quote">Request a quote</a>
+        <a class="btn btn-ghost" href="#services">View services</a>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Service areas">
+      <h2>What we provide</h2>
+      <div class="route" aria-hidden="true"></div>
+      <svg class="routemap" viewBox="0 0 400 150" aria-hidden="true" focusable="false">
+        <path d="M30 110 C 110 20, 200 140, 370 40" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="6 8"/>
+        <circle cx="30" cy="110" r="6" fill="#c9a24a"/>
+        <circle cx="370" cy="40" r="6" fill="#c9a24a"/>
+        <circle r="5" fill="#e9cf86"><animateMotion dur="5s" repeatCount="indefinite" path="M30 110 C 110 20, 200 140, 370 40"/></circle>
+      </svg>
+      <ul>
+        <li><b>Transport</b><span>Trailers, trucks, Mazda</span></li>
+        <li><b>Raw materials</b><span>Industrial inputs</span></li>
+        <li><b>Bulk fuel</b><span>Coal and industrial fuel</span></li>
+        <li><b>Supply chain</b><span>Planned and tracked</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section aria-label="Company details">
+  <div class="wrap trust">
+    <div><b>10-12 years</b><small>Combined experience in logistics</small></div>
+    <div><b>K585350</b><small>NTN</small></div>
+    <div><b>All over Pakistan</b><small>Head office in Karachi</small></div>
+  </div>
+</section>
+
+<section class="section alt" id="registration">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Registration</p>
+      <h2>Verify our registration</h2>
+      <p class="lead">Sethi One Logistics and Trading (Pvt) Ltd is registered with the Securities and Exchange Commission of Pakistan (SECP). You can check our record on the official SECP website.</p>
+      <p>SECP registration no. (CUIN): <strong>0363762</strong></p>
+    </div>
+    <div class="quote-card" style="display:grid;gap:14px;justify-items:start">
+      <p style="margin:0">Search for the company name on the SECP website to confirm our status.</p>
+      <a class="btn btn-primary" href="https://eservices.secp.gov.pk/eServices/ControllerServlet" target="_blank" rel="noopener">Verify on SECP website</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2>Logistics and supply chain, under one roof</h2>
+    <p class="lead">One company for the movement of your goods and the raw materials and fuel your plant runs on. You deal with one team, one point of contact and one invoice.</p>
+    <div class="grid3">
+      <article class="card">
+        <span class="tag">Transport</span>
+        <h3>Road freight</h3>
+        <p>Vehicle hire for every load size, from small deliveries to heavy machinery.</p>
+        <ul>
+          <li>Trailers and trawlers for heavy and oversized cargo</li>
+          <li>Trucks for bulk and full-truck-load movement</li>
+          <li>Mazda and light vehicles for small, urgent deliveries</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag">Raw materials &amp; fuel</span>
+        <h3>Industrial raw materials and bulk fuel</h3>
+        <p>Regular and one-time B2B supply of raw materials and bulk fuel, including coal, for factories and industrial units.</p>
+        <ul>
+          <li>Scheduled deliveries to your plant</li>
+          <li>Grade and quantity matched to your requirement</li>
+          <li>Delivery records for every consignment</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag">Supply chain</span>
+        <h3>End-to-end logistics</h3>
+        <p>We plan the route, the vehicle, the timing and the paperwork, so you do not have to manage each step.</p>
+        <ul>
+          <li>Route and vehicle planning</li>
+          <li>Dispatch coordination and tracking updates</li>
+          <li>Contract and recurring-supply arrangements</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="fleet">
+  <div class="wrap">
+    <p class="eyebrow">Our fleet</p>
+    <h2>The right vehicle for every job</h2>
+    <p class="lead">Choose by load and distance. Our team will recommend the most economical option for your route.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Vehicle</th><th>Best used for</th><th>Typical load</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mazda and light vehicles</td><td>Small parcels, urgent deliveries, staff and spare-parts movement</td><td class="num">On request</td></tr>
+          <tr><td>Trucks</td><td>Bulk goods, raw materials, full-truck-load routes</td><td class="num">On request</td></tr>
+          <tr><td>Trailers and trawlers</td><td>Heavy machinery, oversized and long-haul cargo</td><td class="num">On request</td></tr>
+          <tr><td>Bulk carriers</td><td>Raw materials and bulk fuel for factories and industrial sites</td><td class="num">On request</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Load capacities and vehicle counts are to be confirmed by Sethi One before publishing.</p>
+  </div>
+</section>
+
+<section class="section" id="supply">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">B2B supply</p>
+      <h2>Steady supply for your plant</h2>
+      <p class="lead">Running out of fuel or raw material stops production. We plan supply around your consumption so your boilers and kilns keep running.</p>
+      <p>Tell us your monthly requirement, delivery location and preferred schedule. We will propose a supply plan with clear quantities, delivery dates and pricing.</p>
+    </div>
+    <div>
+      <p class="eyebrow" style="margin-bottom:0">What we need from you</p>
+      <ul class="checklist">
+        <li>Monthly or one-time quantity required</li>
+        <li>Plant location and receiving point</li>
+        <li>Preferred delivery days and time window</li>
+        <li>Material type and grade or specification, if known</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="process">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From request to delivery in four steps</h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><b>Tell us the load</b><p>Share what you need to move or supply, the route and the date.</p></div>
+      <div class="step"><span class="n">02</span><b>Get a proposal</b><p>We recommend the vehicle and send a clear quotation.</p></div>
+      <div class="step"><span class="n">03</span><b>We dispatch</b><p>Your load is scheduled, loaded and sent with a named contact.</p></div>
+      <div class="step"><span class="n">04</span><b>Delivered and recorded</b><p>Proof of delivery and invoice are issued for every consignment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quote">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Get a quote</p>
+      <h2>Tell us what you need</h2>
+      <p class="lead">Fill in the form and choose how to send it. Please avoid sending sensitive financial information here.</p>
+    </div>
+    <div class="quote-card">
+      <form id="quoteForm" novalidate>
+        <div class="row">
+          <label>Full name<input type="text" name="name" required autocomplete="name"></label>
+          <label>Company<input type="text" name="company" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>Phone / WhatsApp<input type="tel" name="phone" required autocomplete="tel"></label>
+          <label>Email<input type="email" name="email" autocomplete="email"></label>
+        </div>
+        <label>Service needed
+          <select name="service" required>
+            <option value="">Select a service</option>
+            <option>Transport: Trailer or trawler</option>
+            <option>Transport: Truck</option>
+            <option>Transport: Mazda or light vehicle</option>
+            <option>Raw materials and bulk fuel</option>
+            <option>Full supply chain management</option>
+          </select>
+        </label>
+        <label>Pickup and delivery location<input type="text" name="route"></label>
+        <label>Details (load type, quantity, preferred date)<textarea name="details"></textarea></label>
+        <div>
+          <button class="btn btn-gold" type="submit">Send request</button>
+        </div>
+        <div id="sendOpts" class="send-opts" role="status">
+          <p><strong>Your request is ready.</strong> This form does not send the request by itself. Choose one option below. Your email app or WhatsApp opens with your details filled in, and you press Send there.</p>
+          <div class="btns">
+            <a id="mailBtn" class="btn btn-primary" href="mailto:info@sethione.com">Send by email</a>
+            <a id="waBtn" class="btn btn-ghost" href="https://wa.me/923149510811" target="_blank" rel="noopener">Send on WhatsApp</a>
+          </div>
+          <small>Email: info@sethione.com &middot; WhatsApp: +92-314-9510811</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="contact">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Speak to our team</h2>
+      <p class="lead">Call, message or email our team for transport, raw material and fuel enquiries.</p>
+      <a href="https://wa.me/923149510811" target="_blank" rel="noopener" class="btn btn-primary wa-btn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="#25D366" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 7.8c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.1.4-.2.6-.1l1.6.7c.2.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.4.3-1 .6-1.6.5-2.3-.4-4.3-2.4-4.7-4.7-.1-.6.2-1.2.5-1.6z" fill="#25D366"/></svg>WhatsApp +92-314-9510811</a>
+    </div>
+    <ul class="contact-list">
+      <li><small>Company</small><span>Sethi One Logistics and Trading (Pvt) Ltd</span></li>
+      <li><small>Address</small><span>16-C, Lane 8, Ittehad Commercial, DHA VI, Karachi, Pakistan</span></li>
+      <li><small>Phone</small><a href="tel:+923432811994">+92-343-2811994</a><a href="tel:+923149510811">+92-314-9510811</a></li>
+      <li><small>Email</small><a href="mailto:info@sethione.com">info@sethione.com</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Sethi One Logistics and Trading (Pvt) Ltd. All rights reserved.</span>
+    <span>Built on trust. Driven by excellence.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('quoteForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.currentTarget;
+  var ok = true;
+  form.querySelectorAll('[required]').forEach(function (el) {
+    if (!el.value.trim()) { ok = false; el.setAttribute('aria-invalid', 'true'); }
+    else { el.removeAttribute('aria-invalid'); }
+  });
+  if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
+  var v = function (n) { var el = form.elements[n]; return (el && el.value.trim()) || '-'; };
+  var body = 'Name: ' + v('name') + '\nCompany: ' + v('company') + '\nPhone: ' + v('phone') + '\nEmail: ' + v('email') + '\nService: ' + v('service') + '\nPickup and delivery: ' + v('route') + '\nDetails: ' + v('details');
+  var subject = 'Quote request from ' + v('name');
+  document.getElementById('mailBtn').href = 'mailto:info@sethione.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  document.getElementById('waBtn').href = 'https://wa.me/923149510811?text=' + encodeURIComponent(body);
+  var opts = document.getElementById('sendOpts');
+  opts.style.display = 'block';
+  opts.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+</script>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var targets = document.querySelectorAll('.section .eyebrow, .section h2, .section .lead, .grid3, .steps, .table-wrap, .split > div, .split > .quote-card, .trust, .hero-panel, .checklist, .contact-list');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(function (el, i) {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i % 4) * 80 + 'ms';
+    io.observe(el);
+  });
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'perspective(900px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 8) + 'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+  });
+})();
+</script>
+</body>
+</html>
